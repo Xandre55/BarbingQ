@@ -1,0 +1,225 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap");
+
+/* Auth pages. Same tokens as dashboard.css: night violet, gold leaf, ticket paper,
+   Archivo condensed headings, pole stripe, dark price board. Uses --brand, --muted from index.css. */
+
+.gate {
+  --ink: #26113f;
+  --gold: #e9b949;
+  --lilac: #b9a6d6;
+  --paper: #f7f2fd;
+  --red: #c8283d;
+
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(360px, 0.9fr) 1.1fr;
+  color: var(--ink);
+  background: #fff url("/barber-pattern.svg") 0 0 / 400px 400px;
+  font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.gate h1, .gate h2, .gate p, .gate ul { margin: 0; }
+.gate button, .gate input { font-family: inherit; }
+.gate :focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+.pole-strip {
+  height: 7px;
+  background: repeating-linear-gradient(-45deg, var(--brand) 0 12px, #fff 12px 24px, var(--ink) 24px 36px);
+}
+
+/* ---------- brand side: the price board ---------- */
+.gate-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 64px;
+  color: #fff;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 10px var(--ink), inset 0 0 0 12px rgba(233, 185, 73, 0.5);
+}
+.gate-brand :focus-visible { outline-color: var(--gold); }
+
+.gate-mark { display: flex; align-items: center; gap: 14px; }
+.logo-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  border-radius: 8px;
+}
+.logo-badge img { width: 44px; height: 44px; object-fit: contain; }
+.gate-word {
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+}
+
+.gate-brand h2 {
+  margin-top: 18px;
+  font-size: clamp(46px, 6vw, 80px);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+.gate-brand p { max-width: 34ch; font-size: 19px; color: var(--lilac); }
+
+.gate-steps { padding: 0; list-style: none; max-width: 420px; }
+.gate-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+.gate-steps li + li { border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.gate-steps b { font-size: 19px; }
+.gate-steps .leader { flex: 1; min-width: 14px; border-bottom: 2px dotted rgba(185, 166, 214, 0.55); }
+.gate-steps .num {
+  font-size: 26px;
+  font-weight: 800;
+  font-stretch: 75%;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- form side: a member card ---------- */
+.gate-main { display: grid; place-items: center; padding: 40px 24px; }
+
+.gate-anim {
+  width: 100%;
+  max-width: 440px;
+  animation: gateIn 0.35s ease both;
+}
+@keyframes gateIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.gate-card {
+  overflow: hidden;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgba(38, 17, 63, 0.22);
+}
+.gate-card .pole-strip { height: 10px; }
+.gate-card-in { padding: 28px 28px 32px; }
+
+.gate-form h1 {
+  font-size: clamp(36px, 5vw, 46px);
+  line-height: 1.02;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.02em;
+}
+.gate-muted { margin-top: 8px; margin-bottom: 8px; color: var(--muted); }
+
+.gate-form label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.gate-form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 17px;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.gate-form input::placeholder { color: #9a93b0; }
+.gate-form input.invalid { border-color: var(--red); }
+.gate-form .field-error { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--red); }
+
+.gate-pw { position: relative; }
+.gate-pw input { padding-right: 78px; }
+.gate-toggle {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  height: 38px;
+  padding: 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.gate-btn {
+  width: 100%;
+  height: 50px;
+  margin-top: 26px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 rgba(38, 17, 63, 0.35);
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.gate-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 rgba(38, 17, 63, 0.35); }
+.gate-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.gate-switch { margin-top: 22px; text-align: center; color: var(--muted); font-size: 16px; }
+.gate-switch a {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* feedback */
+.gate-alert {
+  margin-top: 18px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  border: 2px solid;
+  border-radius: 6px;
+}
+.gate-alert.error   { color: var(--red); background: #fdecee; border-color: var(--red); }
+.gate-alert.success { color: #14653f; background: #e3f5ec; border-color: #14653f; }
+
+/* ---------- phones: the board becomes a slim sign with a pole stripe ---------- */
+@media (max-width: 800px) {
+  .gate { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .gate-brand {
+    flex-direction: row;
+    align-items: center;
+    padding: 14px 18px 21px;
+    box-shadow: none;
+  }
+  .gate-brand::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 7px;
+    background: repeating-linear-gradient(-45deg, var(--brand) 0 12px, #fff 12px 24px, var(--gold) 24px 36px);
+  }
+  .gate-brand h2, .gate-brand p, .gate-steps { display: none; }
+  .logo-badge { width: 46px; height: 46px; }
+  .logo-badge img { width: 32px; height: 32px; }
+  .gate-word { font-size: 26px; }
+
+  .gate-main { align-items: start; padding: 28px 18px 48px; }
+  .gate-card-in { padding: 24px 20px 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-anim { animation: none; }
+  .gate-btn { transition: none; }
+}
