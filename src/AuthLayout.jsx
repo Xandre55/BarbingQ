@@ -16,7 +16,7 @@ export default function AuthLayout() {
       <aside className="gate-brand">
         <div className="gate-mark">
           <span className="logo-badge">
-            <img src="/Logo.svg" alt="" />
+            <img src={`${import.meta.env.BASE_URL}Logo.svg`} alt="" />
           </span>
           <span className="gate-word">BarbingQ</span>
         </div>
